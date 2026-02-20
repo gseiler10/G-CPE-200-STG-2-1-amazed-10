@@ -24,5 +24,16 @@
 #ifndef MY_AMAZED_H
     #define MY_AMAZED_H
 
+typedef struct room_s {
+    char *name; // room name
+    struct room_s **next; // passerel to another room
+}room_t;
+typedef struct bot_s {
+    int id; // bot name
+    room_t *actual_room; // pointer to actual room
+}bot_t;
+char *remove_newline(char *str);
+int error_handling(int nbr);
+int letter_verif(char *buff);
 
 #endif

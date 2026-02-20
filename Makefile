@@ -11,6 +11,8 @@ CPPFLAGS	=	-Iinclude
 
 NAME	=	amazed
 SRC	=	src/main.c	\
+		src/minor_fct.c	\
+		src/parse_error.c	\
 
 OBJ	=	$(SRC:%.c=%.o)
 
