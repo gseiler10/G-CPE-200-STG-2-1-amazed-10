@@ -16,10 +16,16 @@ int letter_verif(char *buff)
     return 0;
 }
 
-int error_handling(int nbr)
+int error_handling(void)
+{
+    if (isatty(0))
+        return 1;
+    return 0;
+}
+
+int bot_error(int nbr)
 {
     if (nbr == -1 || nbr == 0)
         return 1;
-    if (isatty(0))
-        return 1;
+    return 0;
 }

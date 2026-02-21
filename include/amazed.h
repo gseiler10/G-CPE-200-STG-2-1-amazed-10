@@ -33,7 +33,9 @@ typedef struct bot_s {
     room_t *actual_room; // pointer to actual room
 }bot_t;
 char *remove_newline(char *str);
-int error_handling(int nbr);
+int error_handling(void);
+int bot_error(int nbr);
+bot_t **init_bot(void);
 int letter_verif(char *buff);
 
 #endif

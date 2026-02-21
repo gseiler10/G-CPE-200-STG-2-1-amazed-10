@@ -13,6 +13,7 @@ NAME	=	amazed
 SRC	=	src/main.c	\
 		src/minor_fct.c	\
 		src/parse_error.c	\
+		src/init_bot.c	\
 
 OBJ	=	$(SRC:%.c=%.o)
 
