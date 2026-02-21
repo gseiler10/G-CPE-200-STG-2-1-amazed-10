@@ -8,17 +8,28 @@
 #include "../include/my.h"
 #include "../include/amazed.h"
 
+int init_save(save_t *save)
+{
+    save->bot = init_bot();
+    if (!save->bot)
+        return 1;
+    save->begin_r = NULL;
+    save->final_r = NULL;
+    if (init_rooms(save))
+        return 1;
+    return 0;
+}
+
 int main(void)
 {
     char **file = NULL;
-    room_t **room = NULL;
-    bot_t **bot = NULL;
+    save_t save;
 
     if (error_handling())
         return 84;
-    for (bot = init_bot(); bot == NULL;)
+    if (init_save(&save))
         return 84;
-    for (int i = 0; bot[i] != NULL; i++)
-        printf("%d\n", bot[i]->id);
+    for (int i = 0; save.bot[i] != NULL; i++)
+        printf("%d\n", save.bot[i]->id);
     return 0;
 }
