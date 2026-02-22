@@ -23,26 +23,27 @@ static int cmd_detector(char *buff, int *isbegin, int *isfinal)
     return 0;
 }
 
-static int begin_process(char **begin, char *buff)
+static int begin_process(char **begin, char *buff, int *isbegin)
 {
     char **tab = my_str_to_word_array_delim(buff, ' ');
 
     if (!*begin){
         *begin = my_strdup(tab[0]);
+        *isbegin = 0;
         free_tab(tab);
         return 0;
     }
-    printf("ok\n");
     free_tab(tab);
     return 1;
 }
 
-static int final_process(char **final, char *buff)
+static int final_process(char **final, char *buff, int *isfinal)
 {
     char **tab = my_str_to_word_array_delim(buff, ' ');
 
     if (!*final){
         *final = my_strdup(tab[0]);
+        *isfinal = 0;
         free_tab(tab);
         return 0;
     }
@@ -56,14 +57,13 @@ static int cmd_processor(save_t *save, char *buff, int *isbegin, int *isfinal)
     char **tab = NULL;
 
     if (*isbegin){
-        if (begin_process(&(save->begin_r), buff)){
+        if (begin_process(&(save->begin_r), buff, isbegin))
             return 1;
-        }
         free(buff);
         return 0;
     }
     if (*isfinal){
-        if (final_process(&(save->final_r), buff))
+        if (final_process(&(save->final_r), buff, isfinal))
             return 1;
         free(buff);
         return 0;
