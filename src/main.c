@@ -15,6 +15,7 @@ int init_save(save_t *save)
         return 1;
     save->begin_r = NULL;
     save->final_r = NULL;
+    save->rooms = NULL;
     if (init_rooms(save))
         return 1;
     return 0;
@@ -32,5 +33,7 @@ int main(void)
     for (int i = 0; save.bot[i] != NULL; i++)
         printf("%d\n", save.bot[i]->id);
     printf("begin: %s final: %s\n", save.begin_r, save.final_r);
+    for (; save.rooms; save.rooms = save.rooms->next)
+        printf("%s\n", save.rooms->name);
     return 0;
 }

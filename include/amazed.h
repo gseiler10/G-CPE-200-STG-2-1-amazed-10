@@ -36,7 +36,7 @@ typedef struct bot_s {
 typedef struct save_s {
     char *begin_r;
     char *final_r;
-    room_t **rooms;
+    room_t *rooms;
     bot_t **bot;
 }save_t;
 char *remove_newline(char *str);
