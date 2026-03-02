@@ -5,9 +5,7 @@
 ** top.h
 */
 
-#include <sys/wait.h>
 #include <stddef.h>
-#include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <sys/stat.h>
@@ -25,12 +23,12 @@
     #define MY_AMAZED_H
 
 typedef struct room_s {
-    char *name; // room name
-    struct room_s *next; // passerel to another room
+    char *name;
+    struct room_s *next;
 }room_t;
 typedef struct bot_s {
-    int id; // bot name
-    room_t *actual_room; // pointer to actual room
+    int id;
+    room_t *actual_room;
 }bot_t;
 
 typedef struct save_s {
