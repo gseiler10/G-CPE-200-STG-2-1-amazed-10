@@ -22,17 +22,15 @@
 #ifndef MY_AMAZED_H
     #define MY_AMAZED_H
 typedef struct neigh_s {
-    room_t *room;
+    struct room_s *room;
     struct neigh_s *list;
 } neigh_t;
-
 typedef struct room_s {
     char *name;
     int x;
     int y;
     struct room_s *next;
     neigh_t *neighbours;
-    
 }room_t;
 typedef struct bot_s {
     int id;

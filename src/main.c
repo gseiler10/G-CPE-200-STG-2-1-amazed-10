@@ -21,6 +21,15 @@ int init_save(save_t *save)
     return 0;
 }
 
+void display_infos(save_t *save)
+{
+    for (int i = 0; save->bot[i] != NULL; i++)
+        printf("%d\n", save->bot[i]->id);
+    printf("begin: %s final: %s\n", save->begin_r, save->final_r);
+    for (; save->rooms; save->rooms = save->rooms->next)
+        printf("%s\n", save->rooms->name);
+}
+
 int main(void)
 {
     char **file = NULL;
@@ -30,10 +39,6 @@ int main(void)
         return 84;
     if (init_save(&save))
         return 84;
-    for (int i = 0; save.bot[i] != NULL; i++)
-        printf("%d\n", save.bot[i]->id);
-    printf("begin: %s final: %s\n", save.begin_r, save.final_r);
-    for (; save.rooms; save.rooms = save.rooms->next)
-        printf("%s\n", save.rooms->name);
+    display_infos(&save);
     return 0;
 }
