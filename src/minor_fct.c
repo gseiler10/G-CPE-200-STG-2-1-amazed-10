@@ -25,3 +25,12 @@ char *remove_newline(char *str)
     }
     return str;
 }
+
+void free_struct(save_t *save)
+{
+    free(save->begin_r);
+    free(save->final_r);
+    for (int i = 0; save->bot[i] != NULL; i++)
+        free(save->bot[i]);
+    free(save->bot);
+}

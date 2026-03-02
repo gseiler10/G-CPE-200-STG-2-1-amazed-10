@@ -21,10 +21,18 @@
 
 #ifndef MY_AMAZED_H
     #define MY_AMAZED_H
+typedef struct neigh_s {
+    room_t *room;
+    struct neigh_s *list;
+} neigh_t;
 
 typedef struct room_s {
     char *name;
+    int x;
+    int y;
     struct room_s *next;
+    neigh_t *neighbours;
+    
 }room_t;
 typedef struct bot_s {
     int id;
@@ -45,5 +53,6 @@ bot_t **init_bot(void);
 int init_rooms(save_t *save);
 int letter_verif(char *buff);
 void free_tab(char **tab);
+void free_struct(save_t *save);
 
 #endif
