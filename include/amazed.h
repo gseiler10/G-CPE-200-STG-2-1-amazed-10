@@ -23,7 +23,7 @@
     #define MY_AMAZED_H
 typedef struct neigh_s {
     struct room_s *room;
-    struct neigh_s *list;
+    struct neigh_s *next;
 } neigh_t;
 typedef struct room_s {
     char *name;
@@ -36,21 +36,29 @@ typedef struct bot_s {
     int id;
     room_t *actual_room;
 }bot_t;
+typedef struct tunnels_s {
+    room_t *a;
+    room_t *b;
+    struct tunnels_s *next;
+} tunnels_t;
 
 typedef struct save_s {
     char *begin_r;
     char *final_r;
     room_t *rooms;
     bot_t **bot;
+    tunnels_t *tunnels;
     int error;
 }save_t;
 char *remove_newline(char *str);
 int error_handling(void);
 int bot_error(int nbr);
 bot_t **init_bot(void);
-int init_rooms(save_t *save);
+int init_rooms(save_t *save, int *error);
 int letter_verif(char *buff);
 void free_tab(char **tab);
 void free_struct(save_t *save);
+int init_tunnels(save_t *save);
+int process_tunnels(char *buff, tunnels_t **tunels, save_t *save);
 
 #endif

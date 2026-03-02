@@ -8,6 +8,29 @@
 #include "../include/my.h"
 #include "../include/amazed.h"
 
+static int verify_rooms(char *buff, int *error)
+{
+    char **tab = my_str_to_word_array_delim(buff, ' ');
+    int len = 0;
+
+    if (!tab)
+        return 1;
+    len = tab_len(tab);
+    if (len < 3)
+        return 1;
+    if (!my_str_isnumeric(tab[1]) || !my_str_isnumeric(tab[2])) {
+        *error = 1;
+        return 1;
+    }
+    for (int i = 3; i < len; i++) {
+        if (tab[i][0] != '#') {
+            *error = 1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void add_rooms(room_t **rooms, char *buff)
 {
     char **tab = my_str_to_word_array_delim(buff, ' ');
@@ -18,6 +41,12 @@ void add_rooms(room_t **rooms, char *buff)
     node->next = *rooms;
     *rooms = node;
     free_tab(tab);
+}
+
+int process_room(save_t *save, char *buff)
+{
+    add_rooms(&save->rooms, buff);
+    return 0;
 }
 
 static int cmd_detector(char *buff, int *isbegin, int *isfinal)
@@ -32,12 +61,6 @@ static int cmd_detector(char *buff, int *isbegin, int *isfinal)
     }
     if (buff[0] == '#')
         return 1;
-    return 0;
-}
-
-int process_room(save_t *save, char *buff)
-{
-    add_rooms(&save->rooms, buff);
     return 0;
 }
 
@@ -56,7 +79,18 @@ void apply_begin_end(save_t *save, char *buff, int *isbegin, int *isfinal)
     free_tab(tab);
 }
 
-int init_rooms(save_t *save)
+int change_to_tunnels(char *buff, int error, save_t *save)
+{
+    if (verify_rooms(buff, &error)) {
+        if (error == 1)
+            return 1;
+        process_tunnels(buff, &save->tunnels, save);
+        return 1;
+    }
+    return 0;
+}
+
+int init_rooms(save_t *save, int *error)
 {
     char *buff = NULL;
     size_t size = 0;
@@ -69,6 +103,8 @@ int init_rooms(save_t *save)
         buff = remove_newline(buff);
         if (cmd_detector(buff, &isbegin, &isfinal))
             continue;
+        if (change_to_tunnels(buff, *error, save))
+            break;
         process_room(save, buff);
         apply_begin_end(save, buff, &isbegin, &isfinal);
     }
