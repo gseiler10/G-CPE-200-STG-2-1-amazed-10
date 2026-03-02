@@ -24,9 +24,11 @@ int my_isneg(int n)
 
 int my_isnumeric(char nbr)
 {
-    if (nbr >= '0' && nbr <= '9')
+    if (nbr >= '0' && nbr <= '9'){
         return 1;
-    return 0;
+    } else {
+        return 0;
+    }
 }
 
 int my_str_isnumeric(char *str)
