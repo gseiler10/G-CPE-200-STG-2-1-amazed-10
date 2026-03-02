@@ -8,21 +8,16 @@
 #include "../include/my.h"
 #include "../include/amazed.h"
 
-static int add_rooms(room_t **rooms, char *buff)
+void add_rooms(room_t **rooms, char *buff)
 {
     char **tab = my_str_to_word_array_delim(buff, ' ');
     room_t *node = NULL;
-/* 
-    if (tab_len(tab) != 3){
-        free_tab(tab);
-        return 1;
-    } */ //else if for passerels
+
     node = malloc(sizeof(room_t));
     node->name = my_strdup(tab[0]);
-    node->next = *rooms;
+    node->next = rooms;
     *rooms = node;
     free_tab(tab);
-    return 0;
 }
 
 static int cmd_detector(char *buff, int *isbegin, int *isfinal)
@@ -37,6 +32,8 @@ static int cmd_detector(char *buff, int *isbegin, int *isfinal)
         *isfinal = 1;
         return 1;
     }
+    if (my_strncmp2(buff, "#", 1))
+        return 1;
     return 0;
 }
 
@@ -88,6 +85,17 @@ static int cmd_processor(save_t *save, char *buff, int *isbegin, int *isfinal)
     return 0;
 }
 
+int rooms_processor(save_t *save, char *buff, int *isbegin, int *isfinal)
+{
+    if (cmd_detector(buff, isbegin, isfinal)){
+        buff = NULL;
+        return 1;
+    }
+    add_rooms(&(save->rooms), buff);
+    buff = NULL;
+    return 0;
+}
+
 int init_rooms(save_t *save)
 {
     char *buff = NULL;
@@ -98,12 +106,8 @@ int init_rooms(save_t *save)
     for (int state = getline(&buff, &size, stdin);
         state != -1; state = getline(&buff, &size, stdin)){
         buff = remove_newline(buff);
-        if (cmd_detector(buff, &isbegin, &isfinal)){
-            buff = NULL;
+        if (rooms_processor(save, buff, &isbegin, &isfinal))
             continue;
-        }
-        if (add_rooms(&(save->rooms), buff))
-            return 1;
         if (cmd_processor(save, buff, &isbegin, &isfinal))
             return 1;
         buff = NULL;

@@ -18,8 +18,6 @@ int letter_verif(char *buff)
 
 int error_handling(void)
 {
-    if (isatty(0))
-        return 1;
     return 0;
 }
 

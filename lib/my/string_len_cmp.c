@@ -34,14 +34,8 @@ int my_strncmp2(char const *s1, char const *s2, int n)
 {
     int i = 0;
 
-    while (i < n && s1[i] != '\0' && s2[i] != '\0') {
-        if (s1[i] != s2[i]) {
-            return ((int)s1[i] - (int)s2[i]);
-        }
-        i++;
-    }
-    if (i < n) {
-        return ((int)s1[i] - (int)s2[i]);
-    }
+    for (; s1[i] == s2[i] && i < my_strlen(s1) && i < my_strlen(s2); i++)
+        if (i == n)
+            return 1;
     return 0;
 }
