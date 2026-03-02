@@ -33,7 +33,7 @@ int main(void)
     for (int i = 0; save.bot[i] != NULL; i++)
         printf("%d\n", save.bot[i]->id);
     printf("begin: %s final: %s\n", save.begin_r, save.final_r);
-    for (; save.rooms; save.rooms = *save.rooms->next)
+    for (; save.rooms; save.rooms = save.rooms->next)
         printf("%s\n", save.rooms->name);
     return 0;
 }

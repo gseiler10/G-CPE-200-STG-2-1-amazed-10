@@ -26,7 +26,7 @@
 
 typedef struct room_s {
     char *name; // room name
-    struct room_s **next; // passerel to another room
+    struct room_s *next; // passerel to another room
 }room_t;
 typedef struct bot_s {
     int id; // bot name
@@ -38,6 +38,7 @@ typedef struct save_s {
     char *final_r;
     room_t *rooms;
     bot_t **bot;
+    int error;
 }save_t;
 char *remove_newline(char *str);
 int error_handling(void);
