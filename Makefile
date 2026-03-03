@@ -6,7 +6,7 @@
 ##
 
 CC		=	epiclang
-CFLAGS		=	-g
+CFLAGS		=	-g -Wall
 CPPFLAGS	=	-Iinclude
 
 NAME	=	amazed

@@ -34,3 +34,35 @@ void free_struct(save_t *save)
         free(save->bot[i]);
     free(save->bot);
 }
+
+void my_rev_list_rooms(room_t **begin)
+{
+    room_t *tmp1 = NULL;
+    room_t *tmp2 = NULL;
+
+    if (begin == NULL || (*begin == NULL))
+        return;
+    while (*begin != NULL) {
+        tmp1 = (*begin)->next;
+        (*begin)->next = tmp2;
+        tmp2 = (*begin);
+        (*begin) = tmp1;
+    }
+    *begin = tmp2;
+}
+
+void my_rev_list_tunnels(tunnels_t **begin)
+{
+    tunnels_t *tmp1 = NULL;
+    tunnels_t *tmp2 = NULL;
+
+    if (begin == NULL || (*begin == NULL))
+        return;
+    while (*begin != NULL) {
+        tmp1 = (*begin)->next;
+        (*begin)->next = tmp2;
+        tmp2 = (*begin);
+        (*begin) = tmp1;
+    }
+    *begin = tmp2;
+}

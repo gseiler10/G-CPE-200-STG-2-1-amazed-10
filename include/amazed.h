@@ -27,6 +27,8 @@ typedef struct neigh_s {
 } neigh_t;
 typedef struct room_s {
     char *name;
+    int isbegin;
+    int isfinal;
     int x;
     int y;
     struct room_s *next;
@@ -47,18 +49,21 @@ typedef struct save_s {
     char *final_r;
     room_t *rooms;
     bot_t **bot;
+    int bot_counter;
     tunnels_t *tunnels;
     int error;
 }save_t;
 char *remove_newline(char *str);
 int error_handling(void);
 int bot_error(int nbr);
-bot_t **init_bot(void);
+bot_t **init_bot(save_t *save);
 int init_rooms(save_t *save, int *error);
 int letter_verif(char *buff);
 void free_tab(char **tab);
 void free_struct(save_t *save);
 int init_tunnels(save_t *save);
 int process_tunnels(char *buff, tunnels_t **tunels, save_t *save);
+void my_rev_list_rooms(room_t **begin);
+void my_rev_list_tunnels(tunnels_t **begin);
 
 #endif
