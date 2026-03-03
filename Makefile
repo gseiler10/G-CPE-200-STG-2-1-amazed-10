@@ -15,7 +15,8 @@ SRC	=	src/main.c	\
 		src/parse_error.c	\
 		src/init_bot.c	\
 		src/init_room.c	\
-		src/init_tunnels.c
+		src/init_tunnels.c	\
+		src/init_adj.c
 
 OBJ	=	$(SRC:%.c=%.o)
 

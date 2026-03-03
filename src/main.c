@@ -26,6 +26,7 @@ int init_save(save_t *save)
         return 1;
     if (init_tunnels(save))
         return 1;
+    init_adj(save);
     return 0;
 }
 
@@ -51,7 +52,7 @@ void display_infos(save_t *save)
     my_putstr("#number_of_robots\n");
     my_put_nbr(save->bot_counter);
     display_rooms(save);
-    my_putstr("tunnels\n");
+    my_putstr("#tunnels\n");
     for (; save->tunnels; save->tunnels = save->tunnels->next) {
         my_putstr(save->tunnels->a->name);
         my_putchar('-');
