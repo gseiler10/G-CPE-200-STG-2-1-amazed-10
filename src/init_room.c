@@ -31,21 +31,27 @@ static int verify_rooms(char *buff, int *error)
     return 0;
 }
 
-void add_rooms(room_t **rooms, char *buff)
+void add_rooms(room_t **rooms, char *buff, int isbegin, int isfinal)
 {
     char **tab = my_str_to_word_array_delim(buff, ' ');
     room_t *node = NULL;
 
     node = malloc(sizeof(room_t));
     node->name = my_strdup(tab[0]);
+    if (isbegin)
+        node->isbegin = 1;
+    if (isfinal)
+        node->isfinal = 1;
+    node->x = my_getnbr(tab[1]);
+    node->y = my_getnbr(tab[2]);
     node->next = *rooms;
     *rooms = node;
     free_tab(tab);
 }
 
-int process_room(save_t *save, char *buff)
+int process_room(save_t *save, char *buff, int isbegin, int isfinal)
 {
-    add_rooms(&save->rooms, buff);
+    add_rooms(&save->rooms, buff, isbegin, isfinal);
     return 0;
 }
 
@@ -105,7 +111,7 @@ int init_rooms(save_t *save, int *error)
             continue;
         if (change_to_tunnels(buff, *error, save))
             break;
-        process_room(save, buff);
+        process_room(save, buff, isbegin, isfinal);
         apply_begin_end(save, buff, &isbegin, &isfinal);
     }
     free(buff);

@@ -36,12 +36,13 @@ static bot_t **create_bot(int nbr)
     return bot;
 }
 
-bot_t **init_bot(void)
+bot_t **init_bot(save_t *save)
 {
     int bot_nbr = 0;
     bot_t **bot = NULL;
 
     bot_nbr = nbr_bot();
+    save->bot_counter = bot_nbr;
     if (bot_error(bot_nbr))
         return NULL;
     bot = create_bot(bot_nbr);
