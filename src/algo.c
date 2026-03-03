@@ -5,8 +5,8 @@
 ** algo.c
 */
 
-void algo_bfs(save_t *save)
+/* void algo_bfs(save_t *save)
 {
     int cmpt = 0;
     room_t *rooms = save->rooms
-}
+} */
