@@ -32,31 +32,35 @@ int init_save(save_t *save)
 
 void display_rooms(save_t *save)
 {
+    room_t *tmp;
+
     my_putstr("\n#rooms\n");
-    for (; save->rooms; save->rooms = save->rooms->next) {
-        if (save->rooms->isbegin)
+    for (tmp = save->rooms; tmp; tmp = tmp->next) {
+        if (tmp->isbegin)
             my_putstr("##start\n");
-        if (save->rooms->isfinal)
+        if (tmp->isfinal)
             my_putstr("##end\n");
-        my_putstr(save->rooms->name);
+        my_putstr(tmp->name);
         my_putchar(' ');
-        my_put_nbr(save->rooms->x);
+        my_put_nbr(tmp->x);
         my_putchar(' ');
-        my_put_nbr(save->rooms->y);
+        my_put_nbr(tmp->y);
         my_putchar('\n');
     }
 }
 
 void display_infos(save_t *save)
 {
+    tunnels_t *tmp;
+
     my_putstr("#number_of_robots\n");
     my_put_nbr(save->bot_counter);
     display_rooms(save);
     my_putstr("#tunnels\n");
-    for (; save->tunnels; save->tunnels = save->tunnels->next) {
-        my_putstr(save->tunnels->a->name);
+    for (tmp = save->tunnels; tmp; tmp = tmp->next) {
+        my_putstr(tmp->a->name);
         my_putchar('-');
-        my_putstr(save->tunnels->b->name);
+        my_putstr(tmp->b->name);
         my_putchar('\n');
     }
 }

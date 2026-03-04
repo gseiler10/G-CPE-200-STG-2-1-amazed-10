@@ -8,23 +8,52 @@
 #include "../include/my.h"
 #include "../include/amazed.h"
 
+int is_already_tun(tunnels_t *tunels, char *a, char *b)
+{
+    for (tunnels_t *cpy = tunels; cpy; cpy = cpy->next)
+        if ((my_strcmp(cpy->a->name, a) && my_strcmp(cpy->b->name, b)) ||
+            (my_strcmp(cpy->a->name, b) && my_strcmp(cpy->b->name, a)))
+            return 1;
+    return 0;
+}
+
+static int error(tunnels_t *node, char **tab)
+{
+    if (!node->a || !node->b) {
+        free(node);
+        free_tab(tab);
+        return 1;
+    }
+    return 0;
+}
+
+static void init_node(tunnels_t **node, char **tab, room_t *cur)
+{
+    while (cur) {
+        if (my_strcmp(tab[0], cur->name))
+            (*node)->a = cur;
+        if (my_strcmp(tab[1], cur->name))
+            (*node)->b = cur;
+        cur = cur->next;
+    }
+}
+
 int process_tunnels(char *buff, tunnels_t **tunels, save_t *save)
 {
     room_t *cur = save->rooms;
     char **tab = my_str_to_word_array_delim(buff, '-');
-    tunnels_t *node = malloc(sizeof(tunnels_t));
+    tunnels_t *node = NULL;
 
-    while (cur) {
-        if (my_strcmp(tab[0], cur->name))
-            node->a = cur;
-        if (my_strcmp(tab[1], cur->name))
-            node->b = cur;
-        cur = cur->next;
-    }
-    if (!node->a || !node->b) {
+    if (is_already_tun(*tunels, tab[0], tab[1])) {
         free_tab(tab);
-        return 1;
+        return 0;
     }
+    node = malloc(sizeof(tunnels_t));
+    node->a = NULL;
+    node->b = NULL;
+    init_node(&node, tab, cur);
+    if (error(node, tab))
+        return 1;
     node->next = *tunels;
     *tunels = node;
     free_tab(tab);

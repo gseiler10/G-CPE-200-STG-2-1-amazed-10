@@ -11,6 +11,7 @@ CPPFLAGS	=	-Iinclude
 
 NAME	=	amazed
 SRC	=	src/main.c	\
+		src/algo.c	\
 		src/minor_fct.c	\
 		src/parse_error.c	\
 		src/init_bot.c	\
