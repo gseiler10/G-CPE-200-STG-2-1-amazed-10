@@ -14,10 +14,19 @@ static int nbr_bot(void)
     char *buff = NULL;
     size_t sizeallocated = 0;
 
-    getline(&buff, &sizeallocated, stdin);
-    buff = remove_newline(buff);
-    if (letter_verif(buff))
+    if (getline(&buff, &sizeallocated, stdin) == -1){
+        free(buff);
         return (-1);
+    }
+    buff = remove_newline(buff);
+    if (buff[0] == '#'){
+        free(buff);
+        return nbr_bot();
+    }
+    if (letter_verif(buff)){
+        free(buff);
+        return (-1);
+    }
     nbr = string_to_int(buff);
     free(buff);
     return nbr;
