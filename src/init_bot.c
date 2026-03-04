@@ -19,11 +19,11 @@ static int nbr_bot(void)
         return (-1);
     }
     buff = remove_newline(buff);
-    if (buff[0] == '#'){
+    if (buff[0] == '#' && buff[1] != '#'){
         free(buff);
         return nbr_bot();
     }
-    if (letter_verif(buff)){
+    if (letter_verif(buff) || (buff[0] == '#' && buff[1] == '#')){
         free(buff);
         return (-1);
     }
