@@ -22,8 +22,9 @@ int neigh_process(room_t *rooms, path_t **ad)
     room_t *tmp = rooms;
     neigh_t *neigh = rooms->neighbours;
 
-    if (!rooms)
+    if (!rooms || tmp->verified)
         return 0;
+    tmp->verified = 1;
     if (rooms->isfinal){
         add_path(ad, rooms->name);
         return 1;
@@ -37,24 +38,23 @@ int neigh_process(room_t *rooms, path_t **ad)
     return 0;
 }
 
-int algo_bfs(save_t *save)
+int algo_bfs(save_t *save, path_t **path)
 {
     room_t *beg_rooms = save->rooms;
     neigh_t *neigh = NULL;
-    path_t *path = NULL;
 
     my_putstr("#moves\n");
     for (; beg_rooms && !(beg_rooms->isbegin); beg_rooms = beg_rooms->next);
     for (neigh = beg_rooms->neighbours; neigh; neigh = neigh->next){
         if (neigh->room->isfinal){
-            add_path(&path, neigh->room->name);
-            add_path(&path, beg_rooms->name);
-            break;
+            add_path(path, neigh->room->name);
+            add_path(path, beg_rooms->name);
+            return 0;
         }
-        if (neigh_process(neigh->room, &path)){
-            add_path(&path, beg_rooms->name);
-            break;
+        if (neigh_process(neigh->room, path)){
+            add_path(path, beg_rooms->name);
+            return 0;
         }
     }
-    return 0;
+    return 1;
 }

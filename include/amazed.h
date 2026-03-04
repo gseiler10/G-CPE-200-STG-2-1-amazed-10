@@ -70,7 +70,7 @@ int init_tunnels(save_t *save);
 int process_tunnels(char *buff, tunnels_t **tunels, save_t *save);
 void my_rev_list_rooms(room_t **begin);
 void my_rev_list_tunnels(tunnels_t **begin);
-int algo_bfs(save_t *save);
+int algo_bfs(save_t *save, path_t **path);
 int init_adj(save_t *save);
 
 #endif
