@@ -29,6 +29,7 @@ typedef struct room_s {
     char *name;
     int isbegin;
     int isfinal;
+    int verified;
     int x;
     int y;
     struct room_s *next;

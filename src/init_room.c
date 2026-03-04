@@ -42,6 +42,7 @@ void add_rooms(room_t **rooms, char *buff, int isbegin, int isfinal)
         node->isbegin = 1;
     if (isfinal)
         node->isfinal = 1;
+    node->verified = 0;
     node->x = my_getnbr(tab[1]);
     node->y = my_getnbr(tab[2]);
     node->next = *rooms;

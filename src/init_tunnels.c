@@ -42,13 +42,8 @@ int process_tunnels(char *buff, tunnels_t **tunels, save_t *save)
 {
     room_t *cur = save->rooms;
     char **tab = my_str_to_word_array_delim(buff, '-');
-    tunnels_t *node = NULL;
+    tunnels_t *node = malloc(sizeof(tunnels_t));
 
-    if (is_already_tun(*tunels, tab[0], tab[1])) {
-        free_tab(tab);
-        return 0;
-    }
-    node = malloc(sizeof(tunnels_t));
     node->a = NULL;
     node->b = NULL;
     init_node(&node, tab, cur);
