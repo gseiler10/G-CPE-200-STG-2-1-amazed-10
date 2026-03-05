@@ -55,7 +55,14 @@ static void bot_process(final_pross_t *process, int *state)
             *state = 1;
             break;
         }
+        if (!bot[i]->finish && bot[i]->now_room->have_bot) {
+            my_putstr("P");
+            my_put_nbr(bot[i]->id);
+            my_putstr("-");
+            my_putstr(bot[i]->now_room->name);
+        }
     }
+    my_putchar('\n');
 }
 
 void bot_moves(save_t *save, path_t *path)
