@@ -13,6 +13,7 @@ void add_path(path_t **path, char *str)
     path_t *new = malloc(sizeof(path_t));
 
     new->name = my_strdup(str);
+    new->have_bot = 0;
     new->next = *path;
     *path = new;
 }

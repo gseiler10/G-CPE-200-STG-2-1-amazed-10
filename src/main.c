@@ -68,7 +68,6 @@ void display_infos(save_t *save)
 int main(void)
 {
     save_t save;
-    path_t *path = NULL;
 
     if (error_handling())
         return 84;
@@ -77,6 +76,5 @@ int main(void)
     my_rev_list_rooms(&save.rooms);
     my_rev_list_tunnels(&save.tunnels);
     display_infos(&save);
-    algo_bfs(&save, &path);
     return 0;
 }

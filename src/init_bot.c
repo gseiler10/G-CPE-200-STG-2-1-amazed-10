@@ -39,8 +39,8 @@ static bot_t **create_bot(int nbr)
     bot[nbr] = NULL;
     for (int i = 0; i < nbr; i++){
         bot[i] = malloc(sizeof(bot_t));
-        bot[i]->id = i;
-        bot[i]->actual_room = NULL;
+        bot[i]->id = i + 1;
+        bot[i]->now_room = NULL;
     }
     return bot;
 }

@@ -37,11 +37,12 @@ typedef struct room_s {
 }room_t;
 typedef struct path_s {
     char *name;
+    int have_bot;
     struct path_s *next;
 }path_t;
 typedef struct bot_s {
     int id;
-    room_t *actual_room;
+    path_t *now_room;
 }bot_t;
 typedef struct tunnels_s {
     room_t *a;
@@ -72,5 +73,6 @@ void my_rev_list_rooms(room_t **begin);
 void my_rev_list_tunnels(tunnels_t **begin);
 int algo_bfs(save_t *save, path_t **path);
 int init_adj(save_t *save);
+void bot_moves(save_t *save, path_t *path);
 
 #endif
