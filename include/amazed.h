@@ -60,7 +60,7 @@ typedef struct save_s {
     int error;
 }save_t;
 char *remove_newline(char *str);
-int error_handling(void);
+int error_handling(save_t *save);
 int bot_error(int nbr);
 bot_t **init_bot(save_t *save);
 int init_rooms(save_t *save, int *error);

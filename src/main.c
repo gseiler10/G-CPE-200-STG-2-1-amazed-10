@@ -69,9 +69,9 @@ int main(void)
 {
     save_t save;
 
-    if (error_handling())
-        return 84;
     if (init_save(&save))
+        return 84;
+    if (error_handling(&save))
         return 84;
     my_rev_list_rooms(&save.rooms);
     my_rev_list_tunnels(&save.tunnels);

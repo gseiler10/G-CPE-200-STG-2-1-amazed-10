@@ -107,6 +107,8 @@ int init_rooms(save_t *save, int *error)
     while (getline(&buff, &size, stdin) != -1) {
         if (!buff)
             return 1;
+        if (buff[0] == '\n')
+            return 1;
         buff = remove_newline(buff);
         if (cmd_detector(buff, &isbegin, &isfinal))
             continue;

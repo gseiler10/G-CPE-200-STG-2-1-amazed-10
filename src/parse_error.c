@@ -16,8 +16,19 @@ int letter_verif(char *buff)
     return 0;
 }
 
-int error_handling(void)
+int error_handling(save_t *save)
 {
+    save_t tmp_save = *save;
+    int counter = 0;
+
+    for (; tmp_save.rooms; tmp_save.rooms = tmp_save.rooms->next) {
+        if (tmp_save.rooms->isbegin || tmp_save.rooms->isfinal)
+            counter++;
+    }
+    if (counter != 2)
+        return 1;
+    if (!tmp_save.tunnels)
+        return 1;
     return 0;
 }
 
