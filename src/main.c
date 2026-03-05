@@ -68,8 +68,11 @@ void display_infos(save_t *save)
 int main(void)
 {
     save_t save;
+    path_t *path = NULL;
 
     if (init_save(&save))
+        return 84;
+    if (algo_bfs(&save, &path))
         return 84;
     if (error_handling(&save))
         return 84;

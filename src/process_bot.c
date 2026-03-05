@@ -8,29 +8,63 @@
 #include "../include/my.h"
 #include "../include/amazed.h"
 
-void room_process(path_t *path, bot_t **bots)
+static void init_start(bot_t **bot, path_t *path)
 {
-    int cmpt = 0;
-    path_t *tmp = path;
-    path_t *last = NULL;
+    for (int i = 0; bot[i]; i++)
+        bot[i]->now_room = path;
+}
 
-    for (; tmp->have_bot; tmp = tmp->next){
-        cmpt++;
-        if (cmpt > 0)
-            last = tmp;
+static void proc_room(path_t *cur, bot_t **bot, int i)
+{
+    path_t *next = NULL;
+
+    if (bot[i]->finish)
+        return;
+    for (; cur != bot[i]->now_room; cur = cur->next);
+    next = cur->next;
+    if (!next){
+        bot[i]->finish = 1;
+        bot[i]->now_room->have_bot = 0;
+        return;
     }
-    bots[cmpt - 1]->now_room = tmp;
-    tmp->have_bot = 1;
-    if (!last)
-        last->have_bot = 0;
+    if (next->have_bot)
+        return;
+    bot[i]->now_room = next;
+    next->have_bot = 1;
+    cur->have_bot = 0;
+    return;
+}
+
+static int bot_verif(bot_t **bot)
+{
+    for (int i = 0; bot[i]; i++)
+        if (!bot[i]->finish)
+            return 0;
+    return 1;
+}
+
+static void bot_process(final_pross_t *process, int *state)
+{
+    bot_t **bot = process->bots;
+    path_t *cur = process->path;
+
+    for (int i = 0; bot[i]; i++){
+        proc_room(cur, bot, i);
+        cur = process->path;
+        if (bot_verif(bot)){
+            *state = 1;
+            break;
+        }
+    }
 }
 
 void bot_moves(save_t *save, path_t *path)
 {
-    bot_t **bots = save->bot;
+    final_pross_t process = {save->bot, path};
+    int state = 0;
 
-    while (!my_strcmp(
-            bots[save->bot_counter - 1]->now_room->name,
-            save->final_r))
-        room_process(path, bots);
+    init_start(process.bots, process.path);
+    while (!state){
+        bot_process(&process, &state);
+    }
 }

@@ -14,6 +14,7 @@ void add_path(path_t **path, char *str)
 
     new->name = my_strdup(str);
     new->have_bot = 0;
+    new->passed = 0;
     new->next = *path;
     *path = new;
 }
@@ -44,7 +45,6 @@ int algo_bfs(save_t *save, path_t **path)
     room_t *beg_rooms = save->rooms;
     neigh_t *neigh = NULL;
 
-    my_putstr("#moves\n");
     for (; beg_rooms && !(beg_rooms->isbegin); beg_rooms = beg_rooms->next);
     for (neigh = beg_rooms->neighbours; neigh; neigh = neigh->next){
         if (neigh->room->isfinal){

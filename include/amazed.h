@@ -38,12 +38,18 @@ typedef struct room_s {
 typedef struct path_s {
     char *name;
     int have_bot;
+    int passed;
     struct path_s *next;
 }path_t;
 typedef struct bot_s {
     int id;
+    int finish;
     path_t *now_room;
 }bot_t;
+typedef struct final_pross_s {
+    bot_t **bots;
+    path_t *path;
+}final_pross_t;
 typedef struct tunnels_s {
     room_t *a;
     room_t *b;
