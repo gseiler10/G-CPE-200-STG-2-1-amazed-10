@@ -38,7 +38,6 @@ typedef struct room_s {
 typedef struct path_s {
     char *name;
     int have_bot;
-    int passed;
     struct path_s *next;
 }path_t;
 typedef struct bot_s {

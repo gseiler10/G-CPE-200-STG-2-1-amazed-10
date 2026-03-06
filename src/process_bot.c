@@ -43,10 +43,22 @@ static int bot_verif(bot_t **bot)
     return 1;
 }
 
+static void print_move(bot_t *bot, int *printed)
+{
+    if (*printed)
+        my_putchar(' ');
+    my_putstr("P");
+    my_put_nbr(bot->id);
+    my_putstr("-");
+    my_putstr(bot->now_room->name);
+    *printed = 1;
+}
+
 static void bot_process(final_pross_t *process, int *state)
 {
     bot_t **bot = process->bots;
     path_t *cur = process->path;
+    int printed = 0;
 
     for (int i = 0; bot[i]; i++){
         proc_room(cur, bot, i);
@@ -56,13 +68,11 @@ static void bot_process(final_pross_t *process, int *state)
             break;
         }
         if (!bot[i]->finish && bot[i]->now_room->have_bot) {
-            my_putstr("P");
-            my_put_nbr(bot[i]->id);
-            my_putstr("-");
-            my_putstr(bot[i]->now_room->name);
+            print_move(bot[i], &printed);
         }
     }
-    my_putchar('\n');
+    if (!*state)
+        my_putchar('\n');
 }
 
 void bot_moves(save_t *save, path_t *path)

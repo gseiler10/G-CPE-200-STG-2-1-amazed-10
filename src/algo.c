@@ -14,7 +14,6 @@ void add_path(path_t **path, char *str)
 
     new->name = my_strdup(str);
     new->have_bot = 0;
-    new->passed = 0;
     new->next = *path;
     *path = new;
 }
