@@ -72,9 +72,9 @@ int main(void)
 
     if (init_save(&save))
         return 84;
-    if (algo_bfs(&save, &path))
-        return 84;
     if (error_handling(&save))
+        return 84;
+    if (algo_bfs(&save, &path))
         return 84;
     my_rev_list_rooms(&save.rooms);
     my_rev_list_tunnels(&save.tunnels);
