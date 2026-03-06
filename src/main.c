@@ -79,7 +79,7 @@ int main(void)
     my_rev_list_rooms(&save.rooms);
     my_rev_list_tunnels(&save.tunnels);
     display_infos(&save);
-    printf("#moves\n");
+    my_putstr("#moves\n");
     bot_moves(&save, path);
     return 0;
 }
